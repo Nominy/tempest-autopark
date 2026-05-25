@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: tempest-autopark-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: tempest
+      MYSQL_DATABASE: tempest_autopark
+      MYSQL_USER: tempest_user
+      MYSQL_PASSWORD: tempest
+    ports:
+      - "3307:3306"
+    volumes:
+      - tempest-autopark-mysql-data:/var/lib/mysql
+      - ./Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./Database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -ptempest --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  tempest-autopark-mysql-data:

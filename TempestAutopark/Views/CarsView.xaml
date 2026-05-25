@@ -1,0 +1,108 @@
+<UserControl x:Class="TempestAutopark.Views.CarsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" CornerRadius="8" Padding="16" Margin="0,0,0,12"
+                BorderBrush="#D8DEE4" BorderThickness="1">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Автомобили" FontSize="24" FontWeight="SemiBold" Foreground="#1F2933"/>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="#637381" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="Обновить" Command="{Binding LoadCommand}"/>
+                        <Button Content="Добавить" Command="{Binding AddCommand}"/>
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}"/>
+                        <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel Margin="0,14,0,0">
+                    <TextBox Width="190"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="VIN, бренд, модель, цвет"/>
+                    <ComboBox ItemsSource="{Binding Brands}"
+                              SelectedItem="{Binding SelectedBrand}"
+                              DisplayMemberPath="Name"
+                              ToolTip="Бренд"/>
+                    <ComboBox ItemsSource="{Binding Suppliers}"
+                              SelectedItem="{Binding SelectedSupplier}"
+                              DisplayMemberPath="Name"
+                              ToolTip="Поставщик"/>
+                    <ComboBox ItemsSource="{Binding Dealerships}"
+                              SelectedItem="{Binding SelectedDealership}"
+                              DisplayMemberPath="Name"
+                              ToolTip="Автосалон"/>
+                    <ComboBox ItemsSource="{Binding Statuses}"
+                              SelectedItem="{Binding SelectedStatus}"
+                              ToolTip="Статус"/>
+                    <TextBox Width="110" Text="{Binding MinYear, UpdateSourceTrigger=PropertyChanged}" ToolTip="Год от"/>
+                    <TextBox Width="110" Text="{Binding MaxYear, UpdateSourceTrigger=PropertyChanged}" ToolTip="Год до"/>
+                    <TextBox Width="130" Text="{Binding MinPrice, UpdateSourceTrigger=PropertyChanged}" ToolTip="Цена от"/>
+                    <TextBox Width="130" Text="{Binding MaxPrice, UpdateSourceTrigger=PropertyChanged}" ToolTip="Цена до"/>
+                    <Button Content="Фильтр" Command="{Binding ApplyFiltersCommand}"/>
+                    <Button Content="Сброс" Command="{Binding ClearFiltersCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="330"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0"
+                      ItemsSource="{Binding Items}"
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                      AutoGenerateColumns="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      IsReadOnly="False"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column"
+                      Background="White"
+                      BorderBrush="#D8DEE4"
+                      BorderThickness="1"
+                      RowHeaderWidth="0"
+                      AlternatingRowBackground="#F8FAFB"
+                      EnableRowVirtualization="True"
+                      EnableColumnVirtualization="True"/>
+
+            <Border Grid.Column="1" Margin="12,0,0,0" Padding="16" Background="White" CornerRadius="8"
+                    BorderBrush="#D8DEE4" BorderThickness="1">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Карточка автомобиля" FontSize="18" FontWeight="SemiBold" Foreground="#1F2933"/>
+                        <TextBlock Text="{Binding SelectedItem.Vin, TargetNullValue=VIN не выбран}" FontWeight="SemiBold" Margin="0,12,0,2"/>
+                        <TextBlock>
+                            <Run Text="{Binding SelectedItem.Brand}"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding SelectedItem.Model}"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding SelectedItem.Status, StringFormat=Статус: {0}}" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding SelectedItem.Year, StringFormat=Год: {0}}"/>
+                        <TextBlock Text="{Binding SelectedItem.Mileage, StringFormat=Пробег: {0:N0} км}"/>
+                        <TextBlock Text="{Binding SelectedItem.Price, StringFormat=Цена: {0:N0} ₽}"/>
+                        <TextBlock Text="{Binding SelectedItem.Supplier, StringFormat=Поставщик: {0}}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding SelectedItem.Dealership, StringFormat=Автосалон: {0}}" TextWrapping="Wrap"/>
+                        <TextBlock Text="История" FontSize="16" FontWeight="SemiBold" Margin="0,18,0,8"/>
+                    </StackPanel>
+
+                    <DataGrid ItemsSource="{Binding SelectedHistory.DefaultView}"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              RowHeaderWidth="0"
+                              GridLinesVisibility="Horizontal"
+                              AlternatingRowBackground="#F8FAFB"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

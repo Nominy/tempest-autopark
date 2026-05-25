@@ -1,0 +1,6 @@
+namespace TempestAutopark.Core.Models;
+
+public interface IEntity
+{
+    int Id { get; set; }
+}

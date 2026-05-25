@@ -1,0 +1,7 @@
+{
+  "Host": "localhost",
+  "Port": 3307,
+  "User": "root",
+  "Password": "tempest",
+  "Database": "tempest_autopark"
+}

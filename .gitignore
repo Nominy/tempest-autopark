@@ -1,0 +1,56 @@
+# Visual Studio / Rider
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Build output
+bin/
+obj/
+**/bin/
+**/obj/
+artifacts/
+publish/
+
+# Test output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.assets.json
+
+# Logs and local temp files
+*.log
+*.tmp
+*.temp
+*.cache
+*.pid
+*.bak
+*.orig
+
+# Local secrets and environment overrides
+.env
+.env.*
+appsettings.*.local.json
+
+# Docker/local database runtime data
+mysql-data/
+docker-data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Reference project from the original coursework example.
+# It is not required to build or run Tempest Autopark.
+example/

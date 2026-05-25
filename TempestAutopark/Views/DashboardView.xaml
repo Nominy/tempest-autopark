@@ -1,0 +1,55 @@
+<UserControl x:Class="TempestAutopark.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" CornerRadius="8" Padding="18" Margin="0,0,0,12"
+                BorderBrush="#D8DEE4" BorderThickness="1">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Дашборд" FontSize="26" FontWeight="SemiBold" Foreground="#1F2933"/>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#637381" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Content="Обновить" Command="{Binding RefreshCommand}"/>
+            </Grid>
+        </Border>
+
+        <UniformGrid Columns="3" Rows="2">
+            <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,12,12" BorderBrush="#D8DEE4" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Всего автомобилей" Foreground="#637381"/>
+                    <TextBlock Text="{Binding Summary.CarsTotal}" FontSize="32" FontWeight="SemiBold" Foreground="#1F2933"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,12,12" BorderBrush="#D8DEE4" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="В наличии" Foreground="#637381"/>
+                    <TextBlock Text="{Binding Summary.CarsAvailable}" FontSize="32" FontWeight="SemiBold" Foreground="#1E6B5C"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,12" BorderBrush="#D8DEE4" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Продано" Foreground="#637381"/>
+                    <TextBlock Text="{Binding Summary.CarsSold}" FontSize="32" FontWeight="SemiBold" Foreground="#8A4B22"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,12,0" BorderBrush="#D8DEE4" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Стоимость склада" Foreground="#637381"/>
+                    <TextBlock Text="{Binding Summary.InventoryValue, StringFormat={}{0:N0} ₽}" FontSize="28" FontWeight="SemiBold" Foreground="#1F2933"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,12,0" BorderBrush="#D8DEE4" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Выручка продаж" Foreground="#637381"/>
+                    <TextBlock Text="{Binding Summary.SalesRevenue, StringFormat={}{0:N0} ₽}" FontSize="28" FontWeight="SemiBold" Foreground="#1F2933"/>
+                </StackPanel>
+            </Border>
+            <Border Background="White" CornerRadius="8" Padding="20" BorderBrush="#D8DEE4" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Фонд зарплат" Foreground="#637381"/>
+                    <TextBlock Text="{Binding Summary.SalaryFund, StringFormat={}{0:N0} ₽}" FontSize="28" FontWeight="SemiBold" Foreground="#1F2933"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </DockPanel>
+</UserControl>
