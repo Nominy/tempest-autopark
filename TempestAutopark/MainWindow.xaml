@@ -35,6 +35,9 @@
         <DataTemplate DataType="{x:Type vm:CarsViewModel}">
             <views:CarsView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CarExpertViewModel}">
+            <views:CarExpertView/>
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:SuppliersViewModel}">
             <views:CrudGridView/>
         </DataTemplate>

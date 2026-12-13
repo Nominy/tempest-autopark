@@ -1,0 +1,168 @@
+<UserControl x:Class="TempestAutopark.Views.CarExpertView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Language="ru-RU" Foreground="#1F2933" FontSize="14">
+    <UserControl.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="#D8DEE4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Padding" Value="4,14,0,2"/>
+            <Setter Property="Foreground" Value="#46586B"/>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <TextBlock Text="Экспертный подбор" FontSize="24" FontWeight="SemiBold"/>
+            <TextBlock Text="Выберите условия поездок. Баллы показывают, насколько машина отвечает вашим предпочтениям."
+                       TextWrapping="Wrap" Foreground="#526477" Margin="0,4,0,16"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="264"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" VerticalAlignment="Top" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Ваши условия" Style="{StaticResource Heading}" Margin="4,0,0,0"/>
+                        <Label Content="Бюджет до, ₽" Target="{Binding ElementName=BudgetBox}"/>
+                        <TextBox x:Name="BudgetBox" Text="{Binding Budget, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Label Content="Как будете ездить?" Target="{Binding ElementName=ScenarioBox}"/>
+                        <ComboBox x:Name="ScenarioBox" ItemsSource="{Binding Scenarios}" DisplayMemberPath="Title"
+                                  SelectedItem="{Binding Scenario}"/>
+                        <Label Content="Что важнее всего?" Target="{Binding ElementName=PriorityBox}"/>
+                        <ComboBox x:Name="PriorityBox" ItemsSource="{Binding Priorities}" DisplayMemberPath="Title"
+                                  SelectedItem="{Binding Priority}"/>
+                        <Label Content="Коробка передач" Target="{Binding ElementName=TransmissionBox}"/>
+                        <ComboBox x:Name="TransmissionBox" ItemsSource="{Binding Transmissions}"
+                                  SelectedItem="{Binding Transmission}"/>
+                        <CheckBox Content="Включить электромобили" IsChecked="{Binding IncludeElectric}"
+                                  VerticalContentAlignment="Center" Margin="4,16,0,16"/>
+                        <Button Content="Подобрать" Command="{Binding RecommendCommand}" IsDefault="True"
+                                Background="#1E6B5C" Foreground="White" FontWeight="SemiBold" Padding="12,10">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Action" CornerRadius="5" Background="{TemplateBinding Background}"
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Action" Property="Background" Value="#185548"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="Action" Property="Opacity" Value="0.6"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <TextBlock Text="Только машины в наличии. Бюджет и выбранная коробка — обязательные условия."
+                                   Foreground="#526477" FontSize="13" TextWrapping="Wrap" Margin="4,10,4,2"/>
+                    </StackPanel>
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Рекомендации" Style="{StaticResource Heading}"/>
+                            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#526477"
+                                       Margin="0,4,0,6" AutomationProperties.LiveSetting="Polite"/>
+                            <ListBox ItemsSource="{Binding Results}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                                     BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border x:Name="Row" Padding="10,9" Background="Transparent" CornerRadius="4">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Row" Property="Background" Value="#F1F5F7"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="Row" Property="Background" Value="#DDF1EB"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="38"/>
+                                                <ColumnDefinition Width="Auto" MinWidth="90"/>
+                                                <ColumnDefinition Width="76"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Car.Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"
+                                                       ToolTip="{Binding Car.Name}" Margin="0,0,10,0"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Car.Year}" Foreground="#526477"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Car.Price, StringFormat={}{0:N0} ₽}" TextAlignment="Right"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding Score, StringFormat={}{0} / 100}"
+                                                       TextAlignment="Right" Foreground="#155C4D" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,12,0,0" DataContext="{Binding Selected}">
+                        <Border.Style>
+                            <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Heading}" TextWrapping="Wrap" Text="{Binding Car.Name, StringFormat=Почему {0}?}"/>
+                            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                                <Run Text="{Binding Car.BodyType}"/> · <Run Text="{Binding Car.FuelType}"/> · <Run Text="{Binding Car.Transmission}"/> · <Run Text="{Binding Car.Horsepower}"/> л. с. · <Run Text="{Binding Car.Mileage, StringFormat={}{0:N0}}"/> км
+                            </TextBlock>
+                            <TextBlock Foreground="#526477" FontSize="13" Margin="0,3,0,10" TextWrapping="Wrap">
+                                <Run Text="{Binding Car.City}"/>, <Run Text="{Binding Car.Dealership}"/> · VIN <Run Text="{Binding Car.Vin}"/>
+                            </TextBlock>
+                            <ItemsControl ItemsSource="{Binding Reasons}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,3">
+                                            <TextBlock Width="62" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="#155C4D"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding FullScore}" Value="False">
+                                                                <Setter Property="Foreground" Value="#985311"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                                <Run Text="{Binding Points, Mode=OneWay}"/> / <Run Text="{Binding Weight, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -19,6 +19,33 @@ public sealed class CarRepository : RepositoryBase, IEntityRepository<CarRecord>
         return QueryAsync(query.Sql, query.Parameters, Map);
     }
 
+    public Task<List<CarCandidate>> GetCandidatesAsync(decimal budget, string? transmission, bool includeElectric)
+    {
+        const string sql = """
+            SELECT c.vin, CONCAT(b.name, ' ', m.name) AS name, c.year, c.mileage, c.horsepower, c.price,
+                   m.body_type, m.fuel_type, m.transmission, d.name AS dealership, d.city
+            FROM cars c
+            JOIN models m ON m.id = c.model_id
+            JOIN brands b ON b.id = m.brand_id
+            JOIN dealerships d ON d.id = c.dealership_id
+            WHERE c.status = 'В наличии' AND c.price > 0 AND c.price <= @budget
+              AND NOT EXISTS (SELECT 1 FROM sales s WHERE s.car_id = c.id)
+              AND (@transmission IS NULL OR m.transmission = @transmission)
+              AND (@include_electric OR m.fuel_type <> 'Электро')
+            """;
+
+        return QueryAsync(sql, new Dictionary<string, object?>
+        {
+            ["@budget"] = budget,
+            ["@transmission"] = transmission,
+            ["@include_electric"] = includeElectric
+        }, reader => new CarCandidate(
+            reader.GetString("vin"), reader.GetString("name"), reader.GetInt32("year"),
+            reader.GetInt32("mileage"), reader.GetInt32("horsepower"), reader.GetDecimal("price"),
+            reader.GetString("body_type"), reader.GetString("fuel_type"), reader.GetString("transmission"),
+            reader.GetString("dealership"), reader.GetString("city")));
+    }
+
     public Task<System.Data.DataTable> GetHistoryAsync(int carId)
     {
         const string sql = """

@@ -54,7 +54,9 @@ public sealed class MainViewModel : ViewModelBase
         var lookups = new LookupRepository(factory);
 
         var dashboard = new DashboardViewModel(new DashboardRepository(factory));
-        var cars = new CarsViewModel(new CarRepository(factory), lookups);
+        var carRepository = new CarRepository(factory);
+        var cars = new CarsViewModel(carRepository, lookups);
+        var expert = new CarExpertViewModel(carRepository.GetCandidatesAsync);
         var suppliers = new SuppliersViewModel(new SupplierRepository(factory));
         var dealerships = new DealershipsViewModel(new DealershipRepository(factory));
         var employees = new EmployeesViewModel(new EmployeeRepository(factory));
@@ -66,6 +68,7 @@ public sealed class MainViewModel : ViewModelBase
         NavigationItems.Clear();
         AddPage("Дашборд", dashboard);
         AddPage("Автомобили", cars);
+        AddPage("Экспертный подбор", expert);
         AddPage("Поставщики", suppliers);
         AddPage("Автосалоны", dealerships);
         AddPage("Сотрудники", employees);
@@ -99,6 +102,9 @@ public sealed class MainViewModel : ViewModelBase
                 }
 
                 await cars.LoadAsync();
+                break;
+            case CarExpertViewModel expert:
+                await expert.RecommendCommand.ExecuteAsync();
                 break;
             case SuppliersViewModel suppliers:
                 await suppliers.LoadAsync();

@@ -37,6 +37,7 @@ Main screens:
 
 - Dashboard: totals for cars, inventory value, sales revenue, and salary fund.
 - Cars: CRUD plus filters by brand, supplier, dealership, status, year, and price.
+- Expert selection: a rule-based consultation using the buyer's answers and current stock. Only available, unsold cars within budget and matching the gearbox and electric vehicle constraints qualify. The driving scenario determines two rules (35 and 20 points), the buyer's priority one rule (30). Mileage starts at 15 points and loses one per full 10,000 km, down to zero. The five highest scores are shown with the reasoning for each rule. Ties favor lower price, then lower mileage, then VIN. The score is a heuristic, not a vehicle inspection.
 - Suppliers, Dealerships, Employees, Sales, Service: table CRUD screens.
 - Reports: SQL aggregate reports for inventory, sales, suppliers, salaries, and profit.
 - Settings: edit and test the MySQL connection.

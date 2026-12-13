@@ -33,6 +33,10 @@ The app ships with `TempestAutopark/config.json` configured for the Docker datab
 }
 ```
 
+## Expert car selection
+
+Open **Экспертный подбор** and set a budget in whole rubles, driving scenario, priority, gearbox and whether to include electric cars. **Подобрать** checks current stock and ranks up to five cars. Select a car to see its VIN, dealership and the points earned or missed for each rule. Scores measure the stated preferences, not the probability of a good purchase. No additional services or database migrations are required.
+
 ## Database
 
 Docker starts MySQL 8.4 on host port `3307` and imports:
